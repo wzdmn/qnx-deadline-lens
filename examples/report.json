@@ -1,0 +1,74 @@
+{
+  "events": 207,
+  "threads": [
+    {
+      "thread": "control_loop",
+      "priority": 30,
+      "jobs": 30,
+      "nominal_period_us": 20000.0,
+      "period_mean_us": 20000.7,
+      "period_min_us": 19480.3,
+      "period_max_us": 20426.4,
+      "jitter_us": 946.1,
+      "max_deviation_us": 519.7,
+      "latency_mean_us": 3982.7,
+      "latency_p95_us": 4897.4,
+      "latency_worst_us": 5813.3,
+      "deadline_us": 15000.0,
+      "misses": []
+    },
+    {
+      "thread": "logger",
+      "priority": 10,
+      "jobs": 12,
+      "nominal_period_us": 50000.0,
+      "period_mean_us": 49994.0,
+      "period_min_us": 48806.6,
+      "period_max_us": 51799.1,
+      "jitter_us": 2992.5,
+      "max_deviation_us": 1799.1,
+      "latency_mean_us": 6035.7,
+      "latency_p95_us": 6878.9,
+      "latency_worst_us": 7041.5,
+      "deadline_us": 40000.0,
+      "misses": []
+    },
+    {
+      "thread": "sensor_ctrl",
+      "priority": 40,
+      "jobs": 60,
+      "nominal_period_us": 10000.0,
+      "period_mean_us": 9998.4,
+      "period_min_us": 9733.5,
+      "period_max_us": 10298.0,
+      "jitter_us": 564.5,
+      "max_deviation_us": 298.0,
+      "latency_mean_us": 1937.6,
+      "latency_p95_us": 2167.7,
+      "latency_worst_us": 11455.3,
+      "deadline_us": 8000.0,
+      "misses": [
+        {
+          "t_ns": 251217512,
+          "latency_us": 11455.3,
+          "deadline_us": 8000.0,
+          "over_us": 3455.3
+        }
+      ]
+    }
+  ],
+  "inversions": [
+    {
+      "resource": "bus_mutex",
+      "holder": "logger",
+      "holder_priority": 10,
+      "waiter": "sensor_ctrl",
+      "waiter_priority": 40,
+      "wait_start_ns": 251717512,
+      "released_ns": 260217512,
+      "blocked_us": 8500.0
+    }
+  ],
+  "total_misses": 1,
+  "span_ms": 593.4
+}
